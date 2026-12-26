@@ -13,6 +13,11 @@ public class Moneda {
     private Double pesoG;
     private Double diametroMm;
 
+    private String ceca;
+    private String referencia;
+    private String fotoUrl;
+    private String notas;
+
     public Long getId() {
         return id;
     }
@@ -73,9 +78,25 @@ public class Moneda {
         return notas;
     }
 
-    private String ceca;
-    private String referencia;
-    private String fotoUrl;
-    private String notas;
 
+    @Override
+    public String toString() {
+        return "Moneda{" +
+                "id=" + id +
+                ", denominacion='" + denominacion + '\'' +
+                ", anio=" + anio +
+                ", anioAcunacion=" + anioAcunacion +
+                ", marcaAcunacion='" + marcaAcunacion + '\'' +
+                ", descripcion='" + descripcion + '\'' +
+                ", pais='" + pais + '\'' +
+                ", emisor='" + emisor + '\'' +
+                ", metal='" + metal + '\'' +
+                ", pesoG=" + pesoG +
+                ", diametroMm=" + diametroMm +
+                ", ceca='" + ceca + '\'' +
+                ", referencia='" + referencia + '\'' +
+                ", fotoUrl='" + fotoUrl + '\'' +
+                ", notas='" + notas + '\'' +
+                '}';
+    }
 }

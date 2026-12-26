@@ -1,5 +1,6 @@
 package com.antoniomolina.coinbook;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.SearchView;
@@ -21,9 +22,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class MainActivity extends AppCompatActivity {
 
-
-    private Retrofit retrofit = new Retrofit.Builder().baseUrl("http://10.0.2.2:8080").addConverterFactory(GsonConverterFactory.create()).build();
-    private MonedasAPI api = retrofit.create(MonedasAPI.class);
+    private MonedasAPI api = ClienteAPI.obtenerApi();
     private MonedaAdapter adaptadorMonedas;
     private String busqueda = null;
 
@@ -46,7 +45,12 @@ public class MainActivity extends AppCompatActivity {
         RecyclerView vistaMonedas = findViewById(R.id.lista);
         LinearLayoutManager manager = new LinearLayoutManager(MainActivity.this);
         vistaMonedas.setLayoutManager(manager);
-        adaptadorMonedas = new MonedaAdapter();
+        adaptadorMonedas = new MonedaAdapter(moneda ->{
+            Intent intent = new Intent(this, FichaActivity.class);
+            intent.putExtra("id", moneda.getId());
+            startActivity(intent);
+
+        });
         vistaMonedas.setAdapter(adaptadorMonedas);
         vistaMonedas.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override

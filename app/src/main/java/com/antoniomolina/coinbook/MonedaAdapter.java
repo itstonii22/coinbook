@@ -13,6 +13,12 @@ import java.util.List;
 
 public class MonedaAdapter extends RecyclerView.Adapter<MonedaAdapter.ViewHolder> {
     private List<Moneda> listaMonedas = new ArrayList<>();
+    private AlPulsar alPulsar;
+
+    public MonedaAdapter(AlPulsar alPulsar){
+        this.alPulsar = alPulsar;
+    }
+
 
     public void actualizar(List<Moneda> monedas){
         listaMonedas.clear();
@@ -49,12 +55,19 @@ public class MonedaAdapter extends RecyclerView.Adapter<MonedaAdapter.ViewHolder
             holder.marcaAcunacionText.setVisibility(View.VISIBLE);
             holder.marcaAcunacionText.setText(marcaAcunacion);
         }
+
+        holder.itemView.setOnClickListener(v->alPulsar.pulsado(moneda));
     }
 
     @Override
     public int getItemCount() {
         return listaMonedas.size();
     }
+
+    public interface AlPulsar{
+        void pulsado(Moneda moneda);
+    }
+
     public static class ViewHolder extends RecyclerView.ViewHolder{
         private final TextView denominacionText;
         private final TextView anioText;
