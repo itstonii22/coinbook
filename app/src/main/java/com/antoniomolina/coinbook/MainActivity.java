@@ -2,6 +2,7 @@ package com.antoniomolina.coinbook;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.SearchView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,6 +25,7 @@ public class MainActivity extends AppCompatActivity {
     private Retrofit retrofit = new Retrofit.Builder().baseUrl("http://10.0.2.2:8080").addConverterFactory(GsonConverterFactory.create()).build();
     private MonedasAPI api = retrofit.create(MonedasAPI.class);
     private MonedaAdapter adaptadorMonedas;
+    private String busqueda = null;
 
     private int paginaActual = 0;
     private int totalPaginas = 1;
@@ -55,9 +57,27 @@ public class MainActivity extends AppCompatActivity {
                 if(!cargando && paginaActual + 1 < totalPaginas && ultimaVisible >= cuantasHay-5) {
                     cargarPagina(paginaActual+1);
                 }
-
             }
         });
+        SearchView campoBusqueda = findViewById(R.id.buscador);
+        campoBusqueda.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                if(newText.isEmpty()){
+                    busqueda = null;
+                    cargarPagina(0);
+                }
+                return false;
+            }
+
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                busqueda = query;
+                cargarPagina(0);
+                return false;
+            }
+        });
+
         cargarPagina(0);
 
 
@@ -66,13 +86,18 @@ public class MainActivity extends AppCompatActivity {
 
     private void cargarPagina(int pagina){
         cargando = true;
-            api.obtenerMonedas(pagina).enqueue(new Callback<Pagina>() {
+            api.obtenerMonedas(pagina, busqueda).enqueue(new Callback<Pagina>() {
                 @Override
                 public void onResponse(Call<Pagina> call, Response<Pagina> response) {
                     cargando = false;
                     if(response.isSuccessful() && response.body() != null){
                         Log.d("Monedas", "Han llegado " + response.body().contenido.size() + " monedas de la API");
-                        adaptadorMonedas.agregar(response.body().contenido);
+                        if(pagina == 0){
+                            adaptadorMonedas.actualizar(response.body().contenido);
+                        }
+                        else{
+                            adaptadorMonedas.agregar(response.body().contenido);
+                        }
                         paginaActual = pagina;
                         totalPaginas = response.body().totalPaginas;
                     }

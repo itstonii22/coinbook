@@ -21,8 +21,9 @@ public class MonedaAdapter extends RecyclerView.Adapter<MonedaAdapter.ViewHolder
     }
 
     public void agregar(List<Moneda> listaMonedasAAgregar){
+        int inicio = listaMonedas.size();
         listaMonedas.addAll(listaMonedasAAgregar);
-        notifyDataSetChanged();
+        notifyItemRangeInserted(inicio, listaMonedasAAgregar.size());
     }
 
     @NonNull
@@ -34,10 +35,20 @@ public class MonedaAdapter extends RecyclerView.Adapter<MonedaAdapter.ViewHolder
 
     @Override
     public void onBindViewHolder(@NonNull MonedaAdapter.ViewHolder holder, int position) {
-        holder.denominacionText.setText(listaMonedas.get(position).getDenominacion());
-        Integer anioMoneda = listaMonedas.get(position).getAnio();
+
+        Moneda moneda = listaMonedas.get(position);
+        holder.denominacionText.setText(moneda.getDenominacion());
+        Integer anioMoneda = moneda.getAnio();
         holder.anioText.setText(anioMoneda != null ? String.valueOf(anioMoneda) : "Sin fecha");
-        holder.paisText.setText(listaMonedas.get(position).getPais());
+        holder.paisText.setText(moneda.getPais());
+        String marcaAcunacion = moneda.getMarcaAcunacion();
+        if(marcaAcunacion == null){
+            holder.marcaAcunacionText.setVisibility(View.GONE);
+        }
+        else{
+            holder.marcaAcunacionText.setVisibility(View.VISIBLE);
+            holder.marcaAcunacionText.setText(marcaAcunacion);
+        }
     }
 
     @Override
@@ -48,12 +59,14 @@ public class MonedaAdapter extends RecyclerView.Adapter<MonedaAdapter.ViewHolder
         private final TextView denominacionText;
         private final TextView anioText;
         private final TextView paisText;
+        private final TextView marcaAcunacionText;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             denominacionText = itemView.findViewById(R.id.denominacion);
             anioText = itemView.findViewById(R.id.anio);
             paisText = itemView.findViewById(R.id.pais);
+            marcaAcunacionText = itemView.findViewById(R.id.marcaAcunacion);
         }
     }
 
