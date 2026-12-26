@@ -2,6 +2,7 @@ package com.antoniomolina.coinbook;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,6 +10,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import java.util.Locale;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -50,24 +53,36 @@ public class FichaActivity extends AppCompatActivity {
     }
 
     private void mostrarMoneda(Moneda moneda){
-        TextView denominacionTexto = findViewById(R.id.denominacionMoneda);
-        TextView anioTexto = findViewById(R.id.anioMoneda);
-        TextView emisorTexto = findViewById(R.id.emisorMoneda);
-        TextView metalTexto = findViewById(R.id.metalMoneda);
-        TextView pesoTexto = findViewById(R.id.pesoMoneda);
-        TextView diametroTexto = findViewById(R.id.diametroMoneda);
-        TextView cecaTexto = findViewById(R.id.cecaMoneda);
 
-        denominacionTexto.setText(moneda.getDenominacion());
-        Integer anioMoneda = moneda.getAnio();
-        if(anioMoneda!=null){
-            anioTexto.setText(String.valueOf(anioMoneda));
-        }
-        emisorTexto.setText(moneda.getEmisor());
-        metalTexto.setText(moneda.getMetal());
-        pesoTexto.setText(moneda.getPesoG()+"");
-        diametroTexto.setText(moneda.getDiametroMm()+"");
-        cecaTexto.setText(moneda.getCeca());
-
+        TextView denominacionText = findViewById(R.id.denominacionMoneda);
+        denominacionText.setText(moneda.getDenominacion());
+        mostrarDato(R.id.descripcionMoneda, "Descripción", moneda.getDescripcion());
+        mostrarDato(R.id.paisMoneda, "País", moneda.getPais());
+        mostrarDato(R.id.anioMoneda, "Año", moneda.getAnio());
+        mostrarDato(R.id.marcaAcunacionMoneda, "Marca de acuñación", moneda.getMarcaAcunacion());
+        mostrarDato(R.id.emisorMoneda, "Emisor", moneda.getEmisor());
+        mostrarDato(R.id.metalMoneda, "Metal", moneda.getMetal());
+        mostrarDato(R.id.pesoMoneda, "Peso", conUnidad(moneda.getPesoG(), "g"));
+        mostrarDato(R.id.diametroMoneda, "Diámetro", conUnidad(moneda.getDiametroMm(), "mm"));
+        mostrarDato(R.id.cecaMoneda, "Ceca", moneda.getCeca());
     }
+    private void mostrarDato(int idTexto, String etiqueta, Object valor) {
+        TextView texto = findViewById(idTexto);
+        if (valor == null) {
+            texto.setVisibility(View.GONE);
+        } else {
+            texto.setVisibility(View.VISIBLE);
+            texto.setText(etiqueta + ": " + valor);
+        }
+    }
+
+    private String conUnidad(Double valor, String unidad) {
+        if(valor == null){
+            return null;
+        }
+        else{
+            return String.format(Locale.getDefault(), "%.2f %s", valor, unidad);
+        }
+    }
+
 }
