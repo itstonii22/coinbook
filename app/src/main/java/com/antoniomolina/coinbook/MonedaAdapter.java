@@ -32,6 +32,7 @@ public class MonedaAdapter extends RecyclerView.Adapter<MonedaAdapter.ViewHolder
         holder.denominacionText.setText(listaMonedas.get(position).getDenominacion());
         Integer anioMoneda = listaMonedas.get(position).getAnio();
         holder.anioText.setText(anioMoneda != null ? String.valueOf(anioMoneda) : "Sin fecha");
+        holder.paisText.setText(listaMonedas.get(position).getPais());
     }
 
     @Override
@@ -41,11 +42,13 @@ public class MonedaAdapter extends RecyclerView.Adapter<MonedaAdapter.ViewHolder
     public static class ViewHolder extends RecyclerView.ViewHolder{
         private final TextView denominacionText;
         private final TextView anioText;
+        private final TextView paisText;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             denominacionText = itemView.findViewById(R.id.denominacion);
             anioText = itemView.findViewById(R.id.anio);
+            paisText = itemView.findViewById(R.id.pais);
         }
     }
 
