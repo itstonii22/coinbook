@@ -8,6 +8,8 @@ import retrofit2.http.Query;
 
 public interface MonedasAPI {
     @GET("/api/v1/monedas")
-    Call<Pagina> obtenerMonedas();
+    Call<Pagina> obtenerMonedas(@Query("pagina") int pagina);
+
+
 
 }

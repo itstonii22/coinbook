@@ -20,6 +20,11 @@ public class MonedaAdapter extends RecyclerView.Adapter<MonedaAdapter.ViewHolder
         notifyDataSetChanged();
     }
 
+    public void agregar(List<Moneda> listaMonedasAAgregar){
+        listaMonedas.addAll(listaMonedasAAgregar);
+        notifyDataSetChanged();
+    }
+
     @NonNull
     @Override
     public MonedaAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
