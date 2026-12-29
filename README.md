@@ -12,8 +12,8 @@ Aplicación Android para llevar tu colección de monedas: busca una moneda en el
 - [x] Lista de monedas con país, año y marca de acuñación
 - [x] Carga del catálogo completo por páginas al desplazarse
 - [x] Búsqueda en el catálogo
+- [x] Filtros por país y metal
 - [x] Ficha con los datos de cada moneda
-- [ ] Filtros por país, metal y denominación
 - [ ] Colección propia guardada en el móvil
 - [ ] Uso sin conexión
 - [ ] Peticiones para añadir monedas que faltan
